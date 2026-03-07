@@ -1,7 +1,43 @@
 # An MCP-based Chatbot
 
-（中文 | [English](README.md) | [日本語](README_ja.md)）
+（中文 | [English](README.md) | [日本語](README_ja.md) | [العربية](README_ar.md)）
 
+## ESP32 模块引脚连接（低成本方案）
+
+### 显示屏（ST7789 240x240 SPI）
+
+| 显示信号 | ESP32 GPIO |
+|---|---|
+| SCK（标注为 SCL） | GPIO18 |
+| MOSI（标注为 SDA） | GPIO23 |
+| RST | GPIO17 |
+| DC | GPIO22 |
+| CS | GPIO21 |
+| BL（背光） | GPIO16 |
+
+### 麦克风模块（I2S RX，INMP441/ICS43434）
+
+| 麦克风信号 | ESP32 GPIO |
+|---|---|
+| SCK / BCLK | GPIO33 |
+| WS / LRCK | GPIO32 |
+| SD / DOUT | GPIO39（标注为 VN） |
+| L/R | GND |
+
+* INMP441 的 L/R 接 GND，用于选择左声道；单麦克风场景下可确保 ESP32 读取正确声道。
+
+### 功放/扬声器模块（I2S TX，MAX98357）
+
+| 扬声器信号 | ESP32 GPIO |
+|---|---|
+| BCLK | GPIO26 |
+| LRCK | GPIO25 |
+| DIN | GPIO27 |
+| SD | MAX98357 的 VIN |
+| GAIN | GND |
+
+* SD（Shutdown）接 VIN 后，MAX98357A 会保持使能状态，不会进入低功耗关断。
+* GAIN 接 GND 可选择较低、较安全的增益（约 9 dB），更适合新手和小功率喇叭。
 ## 介绍
 
 👉 [人类：给 AI 装摄像头 vs AI：当场发现主人三天没洗头【bilibili】](https://www.bilibili.com/video/BV1bpjgzKEhd/)
@@ -63,7 +99,7 @@ v1 的稳定版本为 1.9.2，可以通过 `git checkout v1` 来切换到 v1 版
 - <a href="https://www.seeedstudio.com/SenseCAP-Watcher-W1-A-p-5979.html" target="_blank" title="SenseCAP Watcher">SenseCAP Watcher</a>
 - <a href="https://www.bilibili.com/video/BV1BHJtz6E2S/" target="_blank" title="ESP-HI 超低成本机器狗">ESP-HI 超低成本机器狗</a>
 
-<div style="display: flex; justify-content: space-between;">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between;">
   <a href="docs/v1/lichuang-s3.jpg" target="_blank" title="立创·实战派 ESP32-S3 开发板">
     <img src="docs/v1/lichuang-s3.jpg" width="240" />
   </a>

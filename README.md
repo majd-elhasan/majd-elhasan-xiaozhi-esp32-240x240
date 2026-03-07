@@ -1,20 +1,19 @@
 # An MCP-based Chatbot
 
-(English | [中文](README_zh.md) | [日本語](README_ja.md))
+(English | [中文](README_zh.md) | [日本語](README_ja.md) | [العربية](README_ar.md))
 
-## Temporary: Current ESP32 Module Pinout (for later reuse)
+## ESP32 Module Pinout (cheap setup)
 
-This section is for the current ESP32 normal module setup and can be removed later when moving to ESP32-S3.
 
 ### Display (ST7789 240x240 SPI)
 
 | Display Signal | ESP32 GPIO |
 |---|---|
-| SCK | GPIO18 |
-| MOSI | GPIO23 |
-| CS | GPIO21 |
-| DC | GPIO22 |
+| SCK labeled as (SCL) | GPIO18 |
+| MOSI labeled as (SDA)| GPIO23 |
 | RST | GPIO17 |
+| DC | GPIO22 |
+| CS | GPIO21 |
 | BL (Backlight) | GPIO16 |
 
 ### Microphone Module (I2S RX, INMP441/ICS43434 style)
@@ -23,7 +22,9 @@ This section is for the current ESP32 normal module setup and can be removed lat
 |---|---|
 | SCK / BCLK | GPIO33 |
 | WS / LRCK | GPIO32 |
-| SD / DOUT | GPIO39 |
+| SD / DOUT | GPIO39 labeled as (VN)|
+| (L/R) | GND|
+ * (L/R) on the INMP441 I2S microphone is connected to GND to select the LEFT audio channel; this ensures the ESP32 reads the correct channel when using a single microphone.
 
 ### Speaker Module (I2S TX, MAX98357 style)
 
@@ -32,6 +33,11 @@ This section is for the current ESP32 normal module setup and can be removed lat
 | BCLK | GPIO26 |
 | LRCK | GPIO25 |
 | DIN | GPIO27 |
+| SD | VIN of MAX98357 |
+| GAIN | GND |
+
+* SD (Shutdown) is connected to VIN so the MAX98357A amplifier stays enabled; pulling SD HIGH keeps the amp active instead of putting it into low-power shutdown.
+* GAIN is connected to GND to select the lowest, safest amplification level (~9 dB), which helps beginners avoid distortion or speaker damage when using small speakers.
 ## Introduction
 
 👉 [Human: Give AI a camera vs AI: Instantly finds out the owner hasn't washed hair for three days【bilibili】](https://www.bilibili.com/video/BV1bpjgzKEhd/)
@@ -93,7 +99,7 @@ Breadboard demo:
 - <a href="https://www.seeedstudio.com/SenseCAP-Watcher-W1-A-p-5979.html" target="_blank" title="SenseCAP Watcher">SenseCAP Watcher</a>
 - <a href="https://www.bilibili.com/video/BV1BHJtz6E2S/" target="_blank" title="ESP-HI Low Cost Robot Dog">ESP-HI Low Cost Robot Dog</a>
 
-<div style="display: flex; justify-content: space-between;">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between;">
   <a href="docs/v1/lichuang-s3.jpg" target="_blank" title="LiChuang ESP32-S3 Development Board">
     <img src="docs/v1/lichuang-s3.jpg" width="240" />
   </a>
@@ -201,5 +207,6 @@ If you have any ideas or suggestions, please feel free to raise Issues or join o
    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=78/xiaozhi-esp32&type=Date" />
  </picture>
 </a> 
+
 
 

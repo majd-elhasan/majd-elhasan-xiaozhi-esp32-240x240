@@ -1,7 +1,43 @@
 # MCP ベースのチャットボット
 
-（日本語 | [中文](README_zh.md) | [English](README.md)）
+（日本語 | [中文](README_zh.md) | [English](README.md) | [العربية](README_ar.md)）
 
+## ESP32 モジュール配線（低コスト構成）
+
+### ディスプレイ（ST7789 240x240 SPI）
+
+| ディスプレイ信号 | ESP32 GPIO |
+|---|---|
+| SCK（SCL 表記） | GPIO18 |
+| MOSI（SDA 表記） | GPIO23 |
+| RST | GPIO17 |
+| DC | GPIO22 |
+| CS | GPIO21 |
+| BL（バックライト） | GPIO16 |
+
+### マイクモジュール（I2S RX、INMP441/ICS43434 系）
+
+| マイク信号 | ESP32 GPIO |
+|---|---|
+| SCK / BCLK | GPIO33 |
+| WS / LRCK | GPIO32 |
+| SD / DOUT | GPIO39（VN 表記） |
+| L/R | GND |
+
+* INMP441 の L/R を GND に接続すると LEFT チャンネル選択になります。単一マイク構成で正しいチャンネルを読み取るための設定です。
+
+### スピーカーモジュール（I2S TX、MAX98357 系）
+
+| スピーカー信号 | ESP32 GPIO |
+|---|---|
+| BCLK | GPIO26 |
+| LRCK | GPIO25 |
+| DIN | GPIO27 |
+| SD | MAX98357 の VIN |
+| GAIN | GND |
+
+* SD（Shutdown）を VIN に接続すると MAX98357A は有効状態を維持し、シャットダウンに入りません。
+* GAIN を GND に接続すると低めで安全なゲイン（約 9 dB）になり、小型スピーカーで歪みを抑えやすくなります。
 ## はじめに
 
 👉 [人間：AIにカメラを装着 vs AI：その場で飼い主が3日間髪を洗っていないことを発見【bilibili】](https://www.bilibili.com/video/BV1bpjgzKEhd/)
@@ -63,7 +99,7 @@ Feishuドキュメントチュートリアルをご覧ください：
 - <a href="https://www.seeedstudio.com/SenseCAP-Watcher-W1-A-p-5979.html" target="_blank" title="SenseCAP Watcher">SenseCAP Watcher</a>
 - <a href="https://www.bilibili.com/video/BV1BHJtz6E2S/" target="_blank" title="ESP-HI 超低コストロボット犬">ESP-HI 超低コストロボット犬</a>
 
-<div style="display: flex; justify-content: space-between;">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between;">
   <a href="docs/v1/lichuang-s3.jpg" target="_blank" title="立創・実戦派 ESP32-S3 開発ボード">
     <img src="docs/v1/lichuang-s3.jpg" width="240" />
   </a>
