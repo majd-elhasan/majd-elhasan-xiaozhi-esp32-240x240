@@ -2,6 +2,36 @@
 
 (English | [中文](README_zh.md) | [日本語](README_ja.md))
 
+## Temporary: Current ESP32 Module Pinout (for later reuse)
+
+This section is for the current ESP32 normal module setup and can be removed later when moving to ESP32-S3.
+
+### Display (ST7789 240x240 SPI)
+
+| Display Signal | ESP32 GPIO |
+|---|---|
+| SCK | GPIO18 |
+| MOSI | GPIO23 |
+| CS | GPIO21 |
+| DC | GPIO22 |
+| RST | GPIO17 |
+| BL (Backlight) | GPIO16 |
+
+### Microphone Module (I2S RX, INMP441/ICS43434 style)
+
+| Microphone Signal | ESP32 GPIO |
+|---|---|
+| SCK / BCLK | GPIO33 |
+| WS / LRCK | GPIO32 |
+| SD / DOUT | GPIO39 |
+
+### Speaker Module (I2S TX, MAX98357 style)
+
+| Speaker Signal | ESP32 GPIO |
+|---|---|
+| BCLK | GPIO26 |
+| LRCK | GPIO25 |
+| DIN | GPIO27 |
 ## Introduction
 
 👉 [Human: Give AI a camera vs AI: Instantly finds out the owner hasn't washed hair for three days【bilibili】](https://www.bilibili.com/video/BV1bpjgzKEhd/)
@@ -171,3 +201,5 @@ If you have any ideas or suggestions, please feel free to raise Issues or join o
    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=78/xiaozhi-esp32&type=Date" />
  </picture>
 </a> 
+
+
